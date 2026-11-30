@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Both HTML pages carry noindex directives. The game remains public to anyone with its URL.

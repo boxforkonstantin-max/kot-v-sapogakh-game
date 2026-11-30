@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#172f3e" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta
+      name="description"
+      content="Второй уровень сказочной 2D-игры: выберите героя, пройдите огромные вращающиеся шестерёнки и помиритесь с тремя медведями."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect rx=%2214%22 width=%2264%22 height=%2264%22 fill=%22%23172f3e%22/><path d=%22M32 7v8m0 34v8M7 32h8m34 0h8M14 14l6 6m24 24 6 6m0-36-6 6M20 44l-6 6%22 stroke=%22%23f3bd4f%22 stroke-width=%227%22/><circle cx=%2232%22 cy=%2232%22 r=%2217%22 fill=%22%23cf7443%22 stroke=%22%2310293a%22 stroke-width=%225%22/><circle cx=%2232%22 cy=%2232%22 r=%226%22 fill=%22%23ffe5a0%22/></svg>" />
+    <title>Кот в сапогах — Башня шестерёнок</title>
+    <link rel="stylesheet" href="styles.css?v=1.0.4" />
+    <link rel="stylesheet" href="level2.css?v=1.0.5" />
+  </head>
+  <body class="level-two-page">
+    <main class="game-shell level-two-shell" aria-labelledby="level2-title">
+      <header class="game-bar level-two-bar">
+        <div class="level-mark">
+          <span class="level-number" aria-hidden="true">02</span>
+          <div>
+            <h1 id="level2-title">Башня шестерёнок</h1>
+            <p id="selectedHeroHeader">Герой: Кот в сапогах</p>
+          </div>
+        </div>
+        <div class="key-legend" aria-label="Краткое управление">
+          <span><kbd>A</kbd><kbd>D</kbd> идти</span>
+          <span><kbd>Space</kbd> прыгнуть</span>
+          <span><kbd>F</kbd> штанга</span>
+        </div>
+        <div class="level-two-actions">
+          <a class="back-link" href="index.html">← Главное меню</a>
+          <button class="choose-button" id="chooseCharacterButton" type="button">Выбрать персонажа</button>
+        </div>
+      </header>
+
+      <section class="game-stage level-two-stage" id="level2Stage" aria-label="Второй игровой уровень">
+        <canvas
+          id="level2Canvas"
+          width="960"
+          height="540"
+          tabindex="0"
+          role="img"
+          aria-describedby="level2Instructions"
+          aria-label="Сказочная часовая башня с огромными вращающимися шестерёнками."
+        >
+          Ваш браузер не поддерживает canvas. Откройте игру в современной версии браузера.
+        </canvas>
+
+        <div class="hud" aria-label="Состояние второго уровня">
+          <div class="health-box">
+            <span class="hud-label">Силы</span>
+            <span id="level2Health" class="hearts" aria-label="Пять единиц здоровья">♥♥♥♥♥</span>
+          </div>
+          <div class="coin-box">
+            <span class="coin-icon" aria-hidden="true">●</span>
+            <span id="level2Coins">0 / 18</span>
+          </div>
+        </div>
+
+        <div class="boss-hud" id="bearBossHud" hidden>
+          <div class="boss-caption">
+            <span>Три медведя и девочка</span>
+            <span id="bearBossState">защита котелка</span>
+          </div>
+          <div class="boss-track bear-track" role="progressbar" aria-label="Решимость медведей" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3">
+            <span id="bearBossBar"></span>
+          </div>
+        </div>
+
+        <div class="game-message" id="level2Message" role="status" aria-live="polite"></div>
+
+        <div class="character-select is-visible" id="characterSelect" role="dialog" aria-modal="true" aria-labelledby="characterSelectTitle">
+          <div class="character-select-panel">
+            <p class="chapter">Перед входом в башню</p>
+            <h2 id="characterSelectTitle">Выбрать персонажа</h2>
+            <p class="selection-intro">Все четверо управляются одинаково. Выберите героя для прыжков по большим зубцам.</p>
+
+            <div class="character-row" role="group" aria-label="Четыре игровых персонажа">
+              <button class="character-choice is-selected puss" type="button" data-character="puss" aria-pressed="true">
+                <span class="hero-figure" aria-hidden="true">
+                  <i class="figure-tail"></i><i class="figure-leg left"></i><i class="figure-leg right"></i>
+                  <i class="figure-body"></i><i class="figure-arm left"></i><i class="figure-arm right"></i>
+                  <i class="figure-head"><i class="figure-ear left"></i><i class="figure-ear right"></i><i class="figure-eye left"></i><i class="figure-eye right"></i></i>
+                  <i class="figure-hat"></i>
+                </span>
+                <span class="character-name">Кот в сапогах</span>
+              </button>
+
+              <button class="character-choice noir" type="button" data-character="noir" aria-pressed="false">
+                <span class="hero-figure" aria-hidden="true">
+                  <i class="figure-tail"></i><i class="figure-leg left"></i><i class="figure-leg right"></i>
+                  <i class="figure-body"></i><i class="figure-arm left"></i><i class="figure-arm right"></i>
+                  <i class="figure-head"><i class="figure-ear left"></i><i class="figure-ear right"></i><i class="figure-eye left"></i><i class="figure-eye right"></i></i>
+                  <i class="figure-scarf"></i>
+                </span>
+                <span class="character-name">Чёрная кошка</span>
+              </button>
+
+              <button class="character-choice dog" type="button" data-character="dog" aria-pressed="false">
+                <span class="hero-figure" aria-hidden="true">
+                  <i class="figure-tail"></i><i class="figure-leg left"></i><i class="figure-leg right"></i>
+                  <i class="figure-body"></i><i class="figure-arm left"></i><i class="figure-arm right"></i>
+                  <i class="figure-head"><i class="figure-ear left"></i><i class="figure-ear right"></i><i class="figure-eye left"></i><i class="figure-eye right"></i></i>
+                  <i class="figure-collar"></i>
+                </span>
+                <span class="character-name">Серая собачка</span>
+              </button>
+
+              <button class="character-choice kitten" type="button" data-character="kitten" aria-pressed="false">
+                <span class="hero-figure" aria-hidden="true">
+                  <i class="figure-tail"></i><i class="figure-leg left"></i><i class="figure-leg right"></i>
+                  <i class="figure-body"></i><i class="figure-arm left"></i><i class="figure-arm right"></i>
+                  <i class="figure-head"><i class="figure-ear left"></i><i class="figure-ear right"></i><i class="figure-eye left"></i><i class="figure-eye right"></i></i>
+                  <i class="figure-bow"></i>
+                </span>
+                <span class="character-name">Белый котёнок</span>
+              </button>
+            </div>
+
+            <div class="selected-character-copy" aria-live="polite">
+              <strong id="selectedCharacterName">Кот в сапогах</strong>
+              <span id="selectedCharacterDescription">Отважно держит шляпу и готовит штангу.</span>
+            </div>
+            <button class="primary-button gear-start-button" id="level2StartButton" type="button">Войти в башню</button>
+          </div>
+        </div>
+
+        <div class="curtain" id="level2ResultCurtain" hidden aria-labelledby="level2ResultTitle">
+          <div class="curtain-copy result-copy">
+            <p class="chapter" id="level2ResultEyebrow">Механизмы остановлены</p>
+            <h2 id="level2ResultTitle">Башня пройдена!</h2>
+            <p id="level2ResultText"></p>
+            <div class="next-level level-three-teaser" id="level3Teaser" hidden>
+              <span class="cow-bell" aria-hidden="true">♢</span>
+              <div>
+                <strong>Дальше: Большой мальчик и корова</strong>
+                <span>За башней слышен колокольчик нового приключения…</span>
+              </div>
+            </div>
+            <div class="result-actions">
+              <button class="primary-button" id="level2RestartButton" type="button">Повторить уровень</button>
+              <button class="secondary-button" id="chooseAgainButton" type="button">Сменить героя</button>
+              <a class="secondary-button menu-link" href="index.html">Главное меню</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pause-badge" id="level2PauseBadge" hidden>Пауза · нажмите P</div>
+
+        <div class="touch-controls" aria-label="Экранное управление второго уровня">
+          <div class="touch-cluster direction-buttons">
+            <button type="button" data-action="left" aria-label="Идти влево">←</button>
+            <button type="button" data-action="right" aria-label="Идти вправо">→</button>
+          </div>
+          <div class="touch-cluster action-buttons">
+            <button class="jump-button" type="button" data-action="jump" aria-label="Прыгнуть">↑</button>
+            <button class="attack-button" type="button" data-action="attack" aria-label="Ударить штангой">F</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="screen-reader-text" id="level2Instructions">
+        Выберите одного из четырёх героев. Идите клавишами A и D или стрелками, прыгайте пробелом, W или стрелкой вверх, ударьте штангой клавишей F или J. На больших шестерёнках ждите удобный зубец. На арене ударьте штангой по котелку, дождитесь пара и прыгните на подсвеченного медведя сверху.
+      </p>
+    </main>
+
+    <script src="level2.js?v=1.0.4"></script>
+  </body>
+</html>
