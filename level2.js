@@ -143,6 +143,7 @@
     resultTitle: document.querySelector("#level2ResultTitle"),
     resultText: document.querySelector("#level2ResultText"),
     nextTeaser: document.querySelector("#level3Teaser"),
+    nextLevelButton: document.querySelector("#level3ContinueButton"),
     restartButton: document.querySelector("#level2RestartButton"),
     chooseAgainButton: document.querySelector("#chooseAgainButton"),
     pauseBadge: document.querySelector("#level2PauseBadge"),
@@ -313,7 +314,7 @@
     ui.nextTeaser.hidden = !won;
     ui.restartButton.textContent = won ? "Повторить уровень" : "Вернуться в башню";
     requestAnimationFrame(() => ui.result.classList.add("is-visible"));
-    setTimeout(() => ui.restartButton.focus({ preventScroll: true }), 220);
+    setTimeout(() => (won ? ui.nextLevelButton : ui.restartButton).focus({ preventScroll: true }), 220);
   }
 
   function completeLevel() {
@@ -1655,6 +1656,7 @@
       bearCount: bears.length === 3,
       hasChooser: document.querySelectorAll(".character-choice").length === 4,
       hasLevelOneReturn: document.querySelector('a[href="index.html"]') !== null,
+      hasLevelThreeLink: document.querySelector('a[href="level3.html"]') !== null,
     }),
   });
   Object.defineProperty(window, "__GEAR_GAME__", { value: testApi, configurable: false });

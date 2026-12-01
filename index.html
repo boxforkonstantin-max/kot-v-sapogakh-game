@@ -8,10 +8,10 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect rx=%2214%22 width=%2264%22 height=%2264%22 fill=%22%2318354a%22/><path d=%22M16 35c1-13 10-20 21-17 8 2 13 10 11 20-2 9-10 14-20 12-8-2-13-7-12-15Z%22 fill=%22%23ee8b3f%22/><path d=%22m20 21 2-11 9 9m8 1 8-8-1 13%22 fill=%22%23ffc06a%22 stroke=%22%2310293a%22 stroke-width=%224%22 stroke-linejoin=%22round%22/><circle cx=%2228%22 cy=%2232%22 r=%222%22/><circle cx=%2240%22 cy=%2232%22 r=%222%22/></svg>" />
     <meta
       name="description"
-      content="Добрая браузерная 2D-игра из двух глав: городские крыши, Волк, огромные шестерёнки и три медведя."
+      content="Добрая браузерная 2D-игра из трёх глав: городские крыши, огромные шестерёнки и алмазная шахта."
     />
     <title>Кот в сапогах — Крыши Старого города</title>
-    <link rel="stylesheet" href="styles.css?v=1.0.4" />
+    <link rel="stylesheet" href="styles.css?v=1.0.5" />
   </head>
   <body>
     <main class="game-shell" aria-labelledby="game-title">
@@ -83,7 +83,10 @@
               <span><strong>F</strong> штанга</span>
             </div>
             <button class="primary-button" id="startButton" type="button">Начать игру</button>
-            <a class="level-two-link" href="level2.html">Сразу ко второй главе</a>
+            <div class="chapter-links" aria-label="Выбор главы">
+              <a class="level-two-link" href="level2.html">Глава 2: шестерёнки</a>
+              <a class="level-two-link" href="level3.html">Глава 3: шахта</a>
+            </div>
           </div>
         </div>
 
@@ -124,6 +127,6 @@
       </p>
     </main>
 
-    <script src="game.js?v=1.0.4"></script>
+    <script src="game.js?v=1.0.5"></script>
   </body>
 </html>

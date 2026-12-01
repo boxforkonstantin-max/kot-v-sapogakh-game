@@ -424,6 +424,18 @@ kbd {
   text-underline-offset: 3px;
 }
 
+.chapter-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px 18px;
+  margin-top: 14px;
+}
+
+.chapter-links .level-two-link {
+  margin: 0;
+}
+
 .level-two-link:hover,
 .level-two-link:focus-visible {
   color: #9a304d;
@@ -658,8 +670,13 @@ kbd {
     margin: 5px 0 7px;
   }
 
-  #startCurtain .level-two-link {
+  #startCurtain .chapter-links {
+    gap: 4px 12px;
     margin-top: 6px;
+  }
+
+  #startCurtain .chapter-links .level-two-link {
+    font-size: 0.7rem;
   }
 
   .touch-controls button {
@@ -749,9 +766,8 @@ kbd {
     padding: 7px 16px;
   }
 
-  #startCurtain .level-two-link {
+  #startCurtain .chapter-links {
     margin-top: 8px;
-    font-size: 0.7rem;
   }
 }
 

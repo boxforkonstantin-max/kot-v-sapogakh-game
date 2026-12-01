@@ -1907,6 +1907,7 @@
       exactGuardCount: GUARD_SPAWN_SLOTS.length === 5,
       hasBossArena: platforms.some((platform) => platform.x <= ARENA_START && platform.x + platform.w >= WORLD_WIDTH),
       hasFullRoadmapTeaser: document.querySelector("#nextLevelTeaser") !== null,
+      hasChapterThreeShortcut: document.querySelector('a[href="level3.html"]') !== null,
       chimneysInsideRoofs: chimneyBlueprints.every((chimney) =>
         platforms.some(
           (platform) =>

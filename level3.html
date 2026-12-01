@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1d3038" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta
+      name="description"
+      content="Третья глава сказочной 2D-игры: шахта с верёвками, монстрами, монетами, алмазами, белой коровой и большим боссом в короне."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect rx=%2214%22 width=%2264%22 height=%2264%22 fill=%22%231d3038%22/><path d=%22M32 7 52 24 42 52H22L12 24Z%22 fill=%22%2362d7ee%22 stroke=%22%23d7faff%22 stroke-width=%225%22/><path d=%22m12 24 20 9 20-9M32 7v26M22 52l10-19 10 19%22 stroke=%22%2318354a%22 stroke-width=%223%22/></svg>" />
+    <title>Кот в сапогах — Алмазная шахта</title>
+    <link rel="stylesheet" href="styles.css?v=1.0.5" />
+    <link rel="stylesheet" href="level2.css?v=1.0.5" />
+    <link rel="stylesheet" href="level3.css?v=1.0.1" />
+  </head>
+  <body class="level-three-page">
+    <main class="game-shell level-two-shell level-three-shell" aria-labelledby="level3-title">
+      <header class="game-bar level-two-bar level-three-bar">
+        <div class="level-mark">
+          <span class="level-number" aria-hidden="true">03</span>
+          <div>
+            <h1 id="level3-title">Алмазная шахта</h1>
+            <p id="selectedHeroHeader3">Герой: Кот в сапогах</p>
+          </div>
+        </div>
+        <div class="key-legend" aria-label="Краткое управление">
+          <span><kbd>A</kbd><kbd>D</kbd> идти / качаться</span>
+          <span><kbd>Space</kbd> прыгнуть / отпустить</span>
+          <span><kbd>F</kbd> штанга</span>
+        </div>
+        <div class="level-two-actions level-three-actions">
+          <a class="back-link" href="index.html">← Главное меню</a>
+          <button class="choose-button" id="chooseCharacterButton3" type="button">Выбрать персонажа</button>
+        </div>
+      </header>
+
+      <section class="game-stage level-two-stage level-three-stage" id="level3Stage" aria-label="Третий игровой уровень">
+        <canvas
+          id="level3Canvas"
+          width="960"
+          height="540"
+          tabindex="0"
+          role="img"
+          aria-describedby="level3Instructions"
+          aria-label="Сказочная алмазная шахта с платформами, провалами, верёвками и финальной ареной."
+        >
+          Ваш браузер не поддерживает canvas. Откройте игру в современной версии браузера.
+        </canvas>
+
+        <div class="hud mine-hud" aria-label="Состояние третьего уровня">
+          <div class="health-box">
+            <span class="hud-label">Силы</span>
+            <span id="level3Health" class="hearts" aria-label="Пять единиц здоровья">♥♥♥♥♥</span>
+          </div>
+          <div class="mine-treasures">
+            <div class="coin-box">
+              <span class="coin-icon" aria-hidden="true">●</span>
+              <span id="level3Coins">0 / 18</span>
+            </div>
+            <div class="diamond-box">
+              <span class="diamond-icon" aria-hidden="true">◆</span>
+              <span id="level3Diamonds">0 / 8</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="boss-hud mine-boss-hud" id="mineBossHud" hidden>
+          <div class="boss-caption">
+            <span>Большой парень и белая корова</span>
+            <span id="mineBossState">корона защищает</span>
+          </div>
+          <div class="boss-track mine-boss-track" role="progressbar" aria-label="Силы большого парня" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3">
+            <span id="mineBossBar"></span>
+          </div>
+        </div>
+
+        <div class="game-message mine-message" id="level3Message" role="status" aria-live="polite"></div>
+
+        <div class="character-select is-visible" id="characterSelect3" role="dialog" aria-modal="true" aria-labelledby="characterSelectTitle3">
+          <div class="character-select-panel mine-select-panel">
+            <p class="chapter">Перед спуском в шахту</p>
+            <h2 id="characterSelectTitle3">Выбрать персонажа</h2>
+            <p class="selection-intro">Все четверо одинаково хватаются за верёвки. Выберите героя для поиска алмазов.</p>
+
+            <div class="character-row" role="group" aria-label="Четыре игровых персонажа">
+              <button class="character-choice is-selected puss" type="button" data-character="puss" aria-pressed="true">
+                <span class="hero-figure" aria-hidden="true">
+                  <i class="figure-tail"></i><i class="figure-leg left"></i><i class="figure-leg right"></i>
+                  <i class="figure-body"></i><i class="figure-arm left"></i><i class="figure-arm right"></i>
+                  <i class="figure-head"><i class="figure-ear left"></i><i class="figure-ear right"></i><i class="figure-eye left"></i><i class="figure-eye right"></i></i>
+                  <i class="figure-hat"></i>
+                </span>
+                <span class="character-name">Кот в сапогах</span>
+              </button>
+
+              <button class="character-choice noir" type="button" data-character="noir" aria-pressed="false">
+                <span class="hero-figure" aria-hidden="true">
+                  <i class="figure-tail"></i><i class="figure-leg left"></i><i class="figure-leg right"></i>
+                  <i class="figure-body"></i><i class="figure-arm left"></i><i class="figure-arm right"></i>
+                  <i class="figure-head"><i class="figure-ear left"></i><i class="figure-ear right"></i><i class="figure-eye left"></i><i class="figure-eye right"></i></i>
+                  <i class="figure-scarf"></i>
+                </span>
+                <span class="character-name">Чёрная кошка</span>
+              </button>
+
+              <button class="character-choice dog" type="button" data-character="dog" aria-pressed="false">
+                <span class="hero-figure" aria-hidden="true">
+                  <i class="figure-tail"></i><i class="figure-leg left"></i><i class="figure-leg right"></i>
+                  <i class="figure-body"></i><i class="figure-arm left"></i><i class="figure-arm right"></i>
+                  <i class="figure-head"><i class="figure-ear left"></i><i class="figure-ear right"></i><i class="figure-eye left"></i><i class="figure-eye right"></i></i>
+                  <i class="figure-collar"></i>
+                </span>
+                <span class="character-name">Серая собачка</span>
+              </button>
+
+              <button class="character-choice kitten" type="button" data-character="kitten" aria-pressed="false">
+                <span class="hero-figure" aria-hidden="true">
+                  <i class="figure-tail"></i><i class="figure-leg left"></i><i class="figure-leg right"></i>
+                  <i class="figure-body"></i><i class="figure-arm left"></i><i class="figure-arm right"></i>
+                  <i class="figure-head"><i class="figure-ear left"></i><i class="figure-ear right"></i><i class="figure-eye left"></i><i class="figure-eye right"></i></i>
+                  <i class="figure-bow"></i>
+                </span>
+                <span class="character-name">Белый котёнок</span>
+              </button>
+            </div>
+
+            <div class="selected-character-copy" aria-live="polite">
+              <strong id="selectedCharacterName3">Кот в сапогах</strong>
+              <span id="selectedCharacterDescription3">Отважно держит шляпу и готовит штангу.</span>
+            </div>
+            <button class="primary-button gear-start-button mine-start-button" id="level3StartButton" type="button">Спуститься в шахту</button>
+          </div>
+        </div>
+
+        <div class="curtain" id="level3ResultCurtain" hidden aria-labelledby="level3ResultTitle">
+          <div class="curtain-copy result-copy mine-result-copy">
+            <p class="chapter" id="level3ResultEyebrow">Сокровища найдены</p>
+            <h2 id="level3ResultTitle">Шахта пройдена!</h2>
+            <p id="level3ResultText"></p>
+            <div class="next-level plane-teaser" id="planeTeaser" hidden>
+              <span class="plane-mark" aria-hidden="true">✈</span>
+              <div>
+                <strong>Дальше: приключение в небе</strong>
+                <span>Где-то над горами самолёту уже нужна помощь…</span>
+              </div>
+            </div>
+            <div class="result-actions">
+              <button class="primary-button" id="level3RestartButton" type="button">Повторить уровень</button>
+              <button class="secondary-button" id="chooseAgainButton3" type="button">Сменить героя</button>
+              <a class="secondary-button menu-link" href="index.html">Главное меню</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pause-badge" id="level3PauseBadge" hidden>Пауза · нажмите P</div>
+
+        <div class="touch-controls" aria-label="Экранное управление третьего уровня">
+          <div class="touch-cluster direction-buttons">
+            <button type="button" data-action="left" aria-label="Идти или раскачиваться влево">←</button>
+            <button type="button" data-action="right" aria-label="Идти или раскачиваться вправо">→</button>
+          </div>
+          <div class="touch-cluster action-buttons">
+            <button class="jump-button" type="button" data-action="jump" aria-label="Прыгнуть или отпустить верёвку">↑</button>
+            <button class="attack-button" type="button" data-action="attack" aria-label="Ударить штангой">F</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="screen-reader-text" id="level3Instructions">
+        Выберите одного из четырёх героев. Идите клавишами A и D или стрелками, прыгайте пробелом, W или стрелкой вверх, ударьте штангой клавишей F или J. Прыгните к верёвке, чтобы автоматически схватиться; A и D раскачивают, повторный прыжок отпускает. На арене встаньте за плитой, перепрыгните белую корову и прыгните сверху на босса, когда корона погаснет.
+      </p>
+    </main>
+
+    <script src="level3.js?v=1.0.1"></script>
+  </body>
+</html>

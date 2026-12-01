@@ -1,0 +1,261 @@
+:root {
+  --mine-rock: #263844;
+  --mine-rock-light: #3f5660;
+  --mine-earth: #76513d;
+  --mine-wood: #b97845;
+  --mine-wood-light: #f0b566;
+  --mine-diamond: #62d7ee;
+  --mine-diamond-light: #d7faff;
+}
+
+.level-three-page {
+  background: #152831;
+}
+
+.level-three-shell {
+  width: min(100%, 1220px);
+}
+
+.level-three-bar .level-mark > div {
+  min-width: 0;
+}
+
+.level-three-stage {
+  background: var(--mine-rock);
+}
+
+#level3Canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--mine-rock);
+  touch-action: none;
+}
+
+#level3Canvas:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: -8px;
+  box-shadow: inset 0 0 0 8px #10293a;
+}
+
+.mine-hud {
+  align-items: flex-start;
+}
+
+.mine-treasures {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.diamond-box {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 2px solid rgb(215 250 255 / 82%);
+  border-radius: 12px 9px 14px 10px;
+  background: rgb(16 41 58 / 90%);
+  color: #fff;
+  box-shadow: 0 4px 0 rgb(9 29 40 / 35%);
+  font-weight: 900;
+}
+
+.diamond-icon {
+  color: var(--mine-diamond);
+  font-size: 1.12rem;
+  text-shadow: 0 0 7px rgb(98 215 238 / 75%);
+}
+
+.mine-boss-hud {
+  width: min(58%, 530px);
+}
+
+.mine-boss-track span {
+  background: repeating-linear-gradient(90deg, #66737d 0 29%, #ffd05a 29% 33.33%);
+}
+
+.mine-select-panel {
+  background:
+    linear-gradient(rgb(255 247 221 / 96%), rgb(247 238 205 / 96%)),
+    var(--paper);
+}
+
+.mine-select-panel .character-choice:hover,
+.mine-select-panel .character-choice.is-selected {
+  background: #dff4ef;
+  box-shadow: inset 0 -7px 0 #94cfca;
+}
+
+.mine-start-button {
+  background: var(--mine-diamond);
+  box-shadow: 0 5px 0 #278ba3;
+}
+
+.mine-start-button:hover {
+  background: #93eaf5;
+}
+
+.mine-result-copy {
+  border-color: #173747;
+}
+
+.plane-teaser {
+  border-color: #278ba3;
+  background: #e2f5ee;
+}
+
+.plane-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 3px solid var(--deep-ink);
+  border-radius: 50%;
+  background: var(--mine-diamond);
+  color: var(--deep-ink);
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+@media (max-width: 720px) {
+  .level-three-actions .back-link,
+  .level-three-actions .choose-button {
+    min-height: 46px;
+  }
+
+  .diamond-box {
+    min-height: 31px;
+    gap: 5px;
+    padding: 4px 7px;
+    font-size: 0.73rem;
+  }
+
+  .diamond-icon {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .level-three-bar .level-mark h1 {
+    max-width: 132px;
+  }
+
+  .mine-treasures {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .mine-treasures .coin-box,
+  .diamond-box {
+    min-height: 29px;
+    justify-content: center;
+    padding: 3px 7px;
+    box-shadow: 0 2px 0 rgb(9 29 40 / 35%);
+  }
+
+  .mine-boss-hud {
+    top: 48px;
+    width: 64%;
+  }
+
+  .level-three-stage .mine-message {
+    right: 8px;
+    bottom: 66px;
+    left: 8px;
+    max-width: none;
+    font-size: 0.64rem;
+    line-height: 1.15;
+  }
+
+  .mine-select-panel .selection-intro {
+    font-size: 0.61rem;
+  }
+
+  .mine-result-copy .next-level {
+    margin: 8px auto 10px;
+  }
+
+  .mine-result-copy {
+    width: min(96%, 420px);
+    max-height: calc(100% - 8px);
+    padding: 7px 9px 9px;
+  }
+
+  .mine-result-copy::before {
+    display: none;
+  }
+
+  .mine-result-copy .chapter {
+    margin-bottom: 2px;
+  }
+
+  .mine-result-copy h2 {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.05;
+  }
+
+  .mine-result-copy > p:not(.chapter) {
+    margin: 4px auto 5px;
+    font-size: 0.64rem;
+    line-height: 1.18;
+  }
+
+  .mine-result-copy .plane-teaser {
+    gap: 6px;
+    margin: 4px auto 6px;
+    padding: 4px 6px;
+  }
+
+  .mine-result-copy .plane-mark {
+    width: 29px;
+    height: 29px;
+    flex-basis: 29px;
+    border-width: 2px;
+    font-size: 0.78rem;
+  }
+
+  .mine-result-copy .plane-teaser strong {
+    font-size: 0.64rem;
+  }
+
+  .mine-result-copy .plane-teaser div span {
+    display: none;
+  }
+
+  .mine-result-copy .result-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+
+  .mine-result-copy .result-actions > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .mine-result-copy .result-actions .primary-button,
+  .mine-result-copy .result-actions .secondary-button {
+    min-height: 37px;
+    padding: 5px 7px;
+    border-width: 2px;
+    font-size: 0.64rem;
+  }
+}
+
+@media (max-width: 370px) {
+  .level-three-bar .level-mark h1 {
+    max-width: 104px;
+  }
+
+  .mine-select-panel h2 {
+    font-size: 1.08rem;
+  }
+
+  .mine-start-button {
+    min-height: 44px;
+  }
+}
